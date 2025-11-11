@@ -2,7 +2,7 @@
 
 Official implementation of the NeurIPS 2025 paper *Revisiting Multi-Agent World Modeling from a Diffusion-Inspired Perspective*.
 
-**Note:** This branch (`temp-main`) contains the code specifically configured for running experiments on the Bi-DexHands environment.
+**Note:** This branch (`bidex`) contains the code specifically configured for running experiments on the Bi-DexHands environment.
 
 ## Installation
 ### 1. Create conda environment
