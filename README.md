@@ -1,8 +1,8 @@
 # DIMA - Revisiting Multi-Agent World Modeling from a Diffusion-Inspired Perspective
 
-Code for the NIPS'25 paper *Revisiting Multi-Agent World Modeling from a Diffusion-Inspired Perspective*.
+Official implementation of the NeurIPS 2025 paper *Revisiting Multi-Agent World Modeling from a Diffusion-Inspired Perspective*.
 
-Note that this branch is used for running exps on BiDexhands
+**Note:** This branch (`temp-main`) contains the code specifically configured for running experiments on the Bi-DexHands environment.
 
 ## Installation
 ### 1. Create conda environment
@@ -11,41 +11,40 @@ conda env create -f environment.yml
 conda activate dima-bidex
 ```
 
-### 2. (Not necessary) Install specific version of Torch and TorchVision that you prefer
+### 2. (Optional) Install specific PyTorch and TorchVision versions
 
-```
-# for example
+```bash
+# Example: CUDA 12.1
 pip install torch==2.4.1 torchvision==0.19.1 torchaudio==2.4.1 --index-url https://download.pytorch.org/whl/cu121
-# torch 2.0 version and above is ok
+# Note: PyTorch 2.0 or later is required
 ```
 
-### 3. Install SMAC and SMACv2 (recommend local installation)
+### 3. Install SMAC and SMACv2 (Recommended: local installation)
 
-First, you should install the engine following the instruction on this [link](https://github.com/oxwhirl/smac?tab=readme-ov-file#installing-starcraft-ii).
+First, install the StarCraft II engine following the instructions on the [SMAC repository](https://github.com/oxwhirl/smac?tab=readme-ov-file#installing-starcraft-ii).
 
-```
+```bash
 git clone https://github.com/oxwhirl/smac.git
 cd smac/
 pip install -e .
 
 git clone https://github.com/oxwhirl/smacv2.git
-cd smacv2
+cd smacv2/
 pip install -e .
 ```
 
-### 4. Install MPE
+### 4. Install Multi-Agent Particle Environment (MPE)
 
-```
+```bash
 pip install pettingzoo==1.22.2
 pip install supersuit==3.7.0
 ```
 
-### 5. Install MAMujoco
+### 5. Install Multi-Agent MuJoCo (MAMujoco)
 
-First, install mujoco210 and put it in the ~/.mujoco. See how to set up mujoco on this [link](https://pytorch.org/rl/stable/reference/generated/knowledge_base/MUJOCO_INSTALLATION.html).
+First, install MuJoCo 2.1.0 and place it in `~/.mujoco`. Refer to the [MuJoCo installation guide](https://pytorch.org/rl/stable/reference/generated/knowledge_base/MUJOCO_INSTALLATION.html) for detailed setup instructions.
 
-
-```
+```bash
 pip install gym[mujoco]
 pip install patchelf
 
@@ -55,17 +54,26 @@ pip install "glfw==2.5.1"
 pip install "Cython==0.29.28"
 ```
 
-### 6. Install BidexHands
+### 6. Install Bi-DexHands
 
-Bi-DexterousHands depend on IsaacGym. The hardware requirements of IsaacGym has to be satisfied. To install IsaacGym, download IsaacGym Preview 4 release from [its official website](https://developer.nvidia.com/isaac-gym/download). Then run `pip install -e .` under its python folder.
+Bi-DexHands requires IsaacGym, which has specific hardware requirements. Download IsaacGym Preview 4 from the [official website](https://developer.nvidia.com/isaac-gym/download), then install it:
 
-Then copy the assets from [PKU-HARL repo](https://github.com/PKU-MARL/HARL/tree/main) into our repo, i.e.,
+```bash
+cd /path/to/isaacgym/python
+pip install -e .
+```
+
+Next, copy the required assets from the [PKU-HARL repository](https://github.com/PKU-MARL/HARL/tree/main):
+
 ```bash
 cp -r /path/to/HARL_REPO/envs/dexhands/DexterousHands/assets env/dexhands/DexterousHands/assets
 ```
 
-## Running a single experiment
-An example for running DIMA on BiDexhands
+## Usage
+
+### Running a Single Experiment
+
+Example command for running DIMA on Bi-DexHands:
 
 ```bash
 python train.py \
@@ -79,6 +87,8 @@ python train.py \
     --sample_temp 20
 ```
 
-- ```steps```: the maximum environment steps in the low data regime.
-- ```wandb_log_mode```: whether to enable wandb logging. Options: disabled, offline, online
-- ```seed```: random seed for running this experiment.
+**Arguments:**
+- `--steps`: Maximum environment steps for training (useful for low data regime experiments)
+- `--mode`: Weights & Biases logging mode. Options: `disabled`, `offline`, `online`
+- `--seed`: Random seed for reproducibility
+- `--sample_temp`: Temperature parameter for sampling (default: 20)
